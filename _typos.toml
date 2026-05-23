@@ -1,0 +1,18 @@
+[default]
+extend-ignore-identifiers-re = [
+    "[A-Fa-f0-9]{7,}",
+]
+
+[default.extend-words]
+afm      = "afm"
+pandoc   = "pandoc"
+RawBlock = "RawBlock"
+P4suta   = "P4suta"
+Yasunobu = "Yasunobu"
+
+[files]
+extend-exclude = [
+    "test/output/",
+    "*.html",
+    "*.lock",
+]

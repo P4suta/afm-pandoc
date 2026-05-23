@@ -1,0 +1,42 @@
+afm-pandoc — Pandoc Lua filter for Aozora Flavored Markdown
+Copyright (c) the afm-pandoc contributors
+
+This NOTICE file is a convenience index of third-party material incorporated
+into the afm-pandoc source repository. It does not replace the individual
+license files and source-level attributions; those remain the authoritative
+record. Unless specified otherwise in one of the sections below, everything
+else in this repository is original afm-pandoc code and is dual-licensed
+under Apache-2.0 OR MIT (see LICENSE-APACHE and LICENSE-MIT).
+
+
+================================================================================
+1. Sibling project: afm (Apache-2.0 OR MIT)
+================================================================================
+
+afm-pandoc shells out to the `afm` CLI to translate afm fragments into
+HTML before handing them back to Pandoc as RawBlock. The afm binary is not
+embedded in this filter; it is expected to be installed on $PATH.
+
+afm itself is dual-licensed under Apache-2.0 OR MIT and ships its own NOTICE
+file. Refer to https://github.com/P4suta/afm/blob/main/NOTICE for the
+authoritative chain.
+
+
+================================================================================
+2. Pandoc (GPL-2.0-or-later)
+================================================================================
+
+This filter is a Lua script invoked by Pandoc (https://pandoc.org/), which
+itself is GPL-2.0-or-later licensed. The filter does not include or
+redistribute Pandoc; it merely runs inside Pandoc's filter pipeline. The
+filter's own source code is independent and dual-licensed Apache-2.0 OR MIT
+as described below.
+
+
+================================================================================
+3. afm-pandoc (Apache-2.0 OR MIT)
+================================================================================
+
+All original afm-pandoc source code — Lua filter modules under `src/`,
+test fixtures, helper scripts — is dual-licensed under Apache-2.0 OR MIT
+at the user's option.

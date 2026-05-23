@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          pandoc --version
+      - name: install luacheck
+        run: |
+          sudo apt-get install -y luarocks
+          sudo luarocks install luacheck
+      - name: lint
+        run: luacheck src/
+      - name: render example
+        run: pandoc --lua-filter=src/aozora.lua --to=html5 examples/sample.md > /tmp/sample.html
+      # `bash test/run.sh` will be enabled once test/fixtures/ contains
+      # input.md/expected.html pairs.
+
+  typos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: crate-ci/typos@master

@@ -1,0 +1,23 @@
+# Pandoc test artefacts
+test/output/
+test/*.actual.*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local env overrides
+.env
+.env.local
+
+# Ad-hoc scratch files
+.tmp-*
+
+# macOS junk in WSL mounts
+:2e*
